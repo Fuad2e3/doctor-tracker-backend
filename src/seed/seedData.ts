@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+import { env } from '../config/env';
 import { Doctor } from '../models/Doctor';
 import { PATIENT_CONDITIONS, PATIENT_GENDERS, Patient } from '../models/Patient';
 import { User } from '../models/User';
@@ -118,7 +119,7 @@ function daysAgo(days: number): Date {
 }
 
 export async function seedDatabase(forceReset = false): Promise<{
-  adminEmail: string;
+  adminEmail: string | null;
   doctorsCount: number;
   patientsCount: number;
 }> {
@@ -130,15 +131,23 @@ export async function seedDatabase(forceReset = false): Promise<{
     ]);
   }
 
-  const existingAdmin = await User.findOne({ email: 'admin@doctortracker.io' });
-  if (!existingAdmin) {
-    const passwordHash = await bcrypt.hash('Admin@1234', 12);
-    await User.create({
-      name: 'Admin User',
-      email: 'admin@doctortracker.io',
-      passwordHash,
-      role: 'admin',
-    });
+  let seededAdminEmail: string | null = null;
+  if (env.ADMIN_EMAIL && env.ADMIN_PASSWORD && env.ADMIN_PASSWORD.length >= 8) {
+    const existingAdmin = await User.findOne({ email: env.ADMIN_EMAIL });
+    if (!existingAdmin) {
+      const passwordHash = await bcrypt.hash(env.ADMIN_PASSWORD, 12);
+      await User.create({
+        name: env.ADMIN_NAME,
+        email: env.ADMIN_EMAIL,
+        passwordHash,
+        role: 'admin',
+      });
+    }
+    seededAdminEmail = env.ADMIN_EMAIL;
+  } else {
+    console.log(
+      '[Seed] ADMIN_EMAIL / ADMIN_PASSWORD not set in .env; skipping admin user seed (you can register via /login).'
+    );
   }
 
   let doctors: Array<{
@@ -221,7 +230,7 @@ export async function seedDatabase(forceReset = false): Promise<{
   ]);
 
   return {
-    adminEmail: 'admin@doctortracker.io',
+    adminEmail: seededAdminEmail,
     doctorsCount,
     patientsCount,
   };

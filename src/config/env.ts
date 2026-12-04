@@ -20,6 +20,18 @@ const envSchema = z.object({
     .default('doctor-tracker-dev-secret-key-change-in-production'),
   JWT_EXPIRES_IN: z.string().min(1).default('7d'),
   CORS_ORIGIN: z.string().default('http://localhost:3000'),
+  ADMIN_NAME: z.string().trim().min(2).default('Admin User'),
+  ADMIN_EMAIL: z
+    .string()
+    .trim()
+    .email()
+    .toLowerCase()
+    .optional()
+    .or(z.literal('').transform(() => undefined)),
+  ADMIN_PASSWORD: z
+    .string()
+    .optional()
+    .or(z.literal('').transform(() => undefined)),
 });
 
 const parsed = envSchema.safeParse(process.env);

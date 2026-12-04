@@ -36,17 +36,15 @@ See [`.env.example`](.env.example) for all required environment variables:
 - `JWT_EXPIRES_IN` — Token lifetime (default `7d`)
 - `CORS_ORIGIN` — Allowed frontend origins (comma-separated, e.g. `http://localhost:3000`)
 
-### 2. Seed Demo Data
+### 2. Seed Initial Data
 
-Populate an admin account, 24 doctors, and 140 patients with staggered clinical dates:
+Set `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in your `.env` (see [`.env.example`](.env.example)), then run the seed script to create your admin account along with 24 doctors and 140 patients:
 
 ```bash
 npm run seed
 ```
 
-Demo Admin Credentials:
-- **Email:** `admin@doctortracker.io`
-- **Password:** `Admin@1234`
+> You can also create an admin account directly from the `/login` page (**Register**) without setting seed credentials in `.env`.
 
 ### 3. Run Locally
 
