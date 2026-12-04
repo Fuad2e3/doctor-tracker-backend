@@ -113,4 +113,14 @@ All route handlers delegate validation to a declarative Zod middleware (`validat
 
 ## Visual Evidence
 
-The backend powers the Next.js Admin Portal across Desktop and Mobile viewports. See the UI screenshots in the companion `doctor-tracker-frontend` repository (`docs/screenshots/`) showing the authenticated Dashboard analytics, Doctors management with Slide-Over Patients Drawer, and Dedicated Patients management views.
+The backend powers the Next.js Admin Portal across Desktop and Mobile viewports:
+
+### Desktop Views (`1440×900`)
+- **Dashboard Analytics:** ![Dashboard Desktop](docs/screenshots/dashboard-desktop.png)
+- **Doctors Management & Assigned Patients Drawer:** ![Doctors Drawer Desktop](docs/screenshots/doctors-drawer-desktop.png)
+- **Dedicated Patients Management (Dark Mode):** ![Patients Desktop Dark](docs/screenshots/patients-desktop-dark.png)
+
+### Mobile Views (`390×844`)
+- **Mobile Dashboard & Doctors Cards:**
+  ![Dashboard Mobile](docs/screenshots/dashboard-mobile.png)
+  ![Doctors Mobile](docs/screenshots/doctors-mobile.png)
