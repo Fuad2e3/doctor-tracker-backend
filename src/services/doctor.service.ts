@@ -39,7 +39,7 @@ export async function getDoctorsMeta() {
     Doctor.distinct('specialization'),
     Doctor.distinct('hospital'),
     Doctor.find({}, 'name specialization hospital')
-      .sort({ name: 1 })
+      .sort({ createdAt: -1, name: 1 })
       .lean(),
   ]);
 
